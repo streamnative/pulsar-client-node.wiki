@@ -8,6 +8,7 @@ The steps for releasing are as follows:
 3. Create Release and tag
 4. Wait for the CI to end
 5. Publish source to npm of sn-pulsar-client 
+6. How to use.
 
 #### 1. Create the release branch
 
@@ -96,4 +97,7 @@ $ npm publish
 # ask other committers(@shibd, @guangning) to grant that permission.
 ```
 
-
+#### 6. How to use.
+```sh
+npm install sn-pulsar-client@1.X.X.X
+```
