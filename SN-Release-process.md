@@ -68,7 +68,7 @@ $ git push origin branch-1.X.X
 
 #### 3. Create Release and tag
 
-Create `v1.X.X` releases and tags based on branch-1.x.x
+Create `v1.X.X.X` releases and tags based on branch-1.x.x
 
 https://github.com/streamnative/pulsar-client-node/releases/new
 
