@@ -36,9 +36,14 @@ When CI ends, you can see the binaries on the release page. Like this:
 
 <img width="1508" alt="image" src="https://user-images.githubusercontent.com/33416836/201074778-7a292f94-db49-4828-91e5-b49a24355081.png">
 
-#### 4. Checkout to v1.X.X tag.
+#### 4. Change path on the package.json
+
+You need to point the relevant path to the streamnative repository
+
+
 ```sh
 git checkout origin/v1.X.X
+
 
 ```
 
