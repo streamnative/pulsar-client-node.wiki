@@ -1,10 +1,47 @@
-1. tag
+This page contains instructions for how to perform an sn release.
 
-2. wait ci done.
+## Making the release
 
-3. git co tag
+The steps for releasing are as follows:
+1. Create Release branch
+2. Create the release branch
+3. Update package version and tag
+4. Sign and stage the artifacts
+5. Move master branch to next version
+6. Write release notes
+7. Run the vote
+8. Promote the release
+9. Update release notes
+10. Announce the release
 
-4. Change pacakge.json
+#### 1. Create the release branch
+
+```sh
+$ git clone git@github.com:streamnative/pulsar-client-node.git
+$ cd pulsar-client-node
+$ git checkout -b branch-1.X.X origin/master
+$ git push origin branch-1.X.X
+```
+
+#### 2. Create Release and tag
+
+Create `v1.X.X` releases and tags based on branch-1.x.x
+
+https://github.com/streamnative/pulsar-client-node/releases/new
+
+
+#### 3. Wait for the CI to end
+
+When CI ends, you can see the binaries on the release page. Like this:
+
+<img width="1508" alt="image" src="https://user-images.githubusercontent.com/33416836/201074778-7a292f94-db49-4828-91e5-b49a24355081.png">
+
+#### 4. Checkout to v1.X.X tag.
+```sh
+git checkout origin/v1.X.X
+
+```
+
 
 ``` diff
 --- a/package.json
