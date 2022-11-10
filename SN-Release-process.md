@@ -1,4 +1,4 @@
-This page contains instructions for how to perform an sn release.
+This page contains instructions for how to perform an streamnative release.
 
 ## Making the release
 
