@@ -75,7 +75,7 @@ https://github.com/streamnative/pulsar-client-node/releases/new
 
 #### 4. Publish binaries napi to release. 
 
-When the build is pushed to the Apache repo, a Github action job will run and build all the binary artifacts.
+When the build is pushed to the Streamnative repo, a Github action job will run and build all the binary artifacts.
 
 The build will be available at `https://github.com/streamnative/pulsar-client-node/actions`
 
