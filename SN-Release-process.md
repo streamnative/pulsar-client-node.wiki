@@ -73,11 +73,29 @@ Create `v1.X.X.X` releases and tags based on branch-1.x.x
 https://github.com/streamnative/pulsar-client-node/releases/new
 
 
-#### 4. Wait for the CI to end
+#### 4. Publish binaries napi to release. 
 
-When CI ends, you can see the binaries on the release page. Like this:
+When the build is pushed to the Apache repo, a Github action job will run and build all the binary artifacts.
 
-<img width="1508" alt="image" src="https://user-images.githubusercontent.com/33416836/201074778-7a292f94-db49-4828-91e5-b49a24355081.png">
+The build will be available at `https://github.com/streamnative/pulsar-client-node/actions`
+
+Once the workflow is completed (ETA ~20 min), the artifacts will be available for download.
+
+Record the id of the workflow as `WORKFLOW_ID`.
+
+Download these binaries by following the steps below and uploading them to the release page.
+```sh
+$ mkdir binaries-fiels
+# Download all binaries from the action artifacts.
+$ python build-support/download-release-artifacts.py WORKFLOW_ID binaries-fiels
+$ python "$(curl -fSL https://raw.githubusercontent.com/streamnative/pulsar-client-node/branch-release/build-support/upload-napi-release.py)" v1.X.X.X binaries-fiels
+
+```
+
+You should see these files on the release page page, like this:
+
+<img width="1102" alt="image" src="https://user-images.githubusercontent.com/33416836/201858023-2bb8e644-23b5-4a4b-820e-09d82c317189.png">
+
 
 #### 5. Publish source to npm of sn-pulsar-client 
 
