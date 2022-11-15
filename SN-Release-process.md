@@ -85,6 +85,8 @@ Record the id of the workflow as `WORKFLOW_ID`.
 
 Download these binaries by following the steps below and uploading them to the release page.
 ```sh
+# Generate token from here: https://github.com/settings/tokens
+$ export GITHUB_TOKEN=${Your github token} 
 $ mkdir binaries-fiels
 # Download all binaries from the action artifacts.
 $ python build-support/download-release-artifacts.py WORKFLOW_ID binaries-fiels
