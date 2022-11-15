@@ -6,7 +6,7 @@ The steps for releasing are as follows:
 1. Create the release branch
 2. Change path on the package.json
 3. Create Release and tag
-4. Wait for the CI to end
+4. Publish binaries napi to release.
 5. Publish source to npm of sn-pulsar-client 
 6. How to use.
 
