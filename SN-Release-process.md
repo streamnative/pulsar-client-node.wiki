@@ -25,18 +25,39 @@ You need to point the relevant path to the streamnative repository
 git checkout branch-1.X.X
 ```
 
-Change package.json file:
+Apply this patch, and change the version:
 ``` diff
---- a/package.json
-+++ b/package.json
-@@ -1,5 +1,5 @@
+diff --git a/build-support/download-release-artifacts.py b/build-support/download-release-artifacts.py
+--- a/build-support/download-release-artifacts.py	(revision 1e834bf20c0d58a87a3c9af8e775f5c703bf0970)
++++ b/build-support/download-release-artifacts.py	(date 1669366248888)
+@@ -33,7 +33,7 @@
+ GITHUB_TOKEN = os.environ['GITHUB_TOKEN']
+ 
+ ACCEPT_HEADER = 'application/vnd.github+json'
+-LIST_URL = 'https://api.github.com/repos/apache/pulsar-client-node/actions/runs/%d/artifacts'
++LIST_URL = 'https://api.github.com/repos/streamnative/pulsar-client-node/actions/runs/%d/artifacts'
+ 
+ workflow_run_id = int(sys.argv[1])
+ dest_path = sys.argv[2]
+Index: package.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/package.json b/package.json
+--- a/package.json	(revision 1e834bf20c0d58a87a3c9af8e775f5c703bf0970)
++++ b/package.json	(date 1669366377688)
+@@ -1,7 +1,7 @@
  {
 -  "name": "pulsar-client",
-+  "name": "sn-pulsar-client",
 -  "version": "1.8.0-rc.0",
--  "version": "1.X.X.X",
-   "description": "Pulsar Node.js client",
+-  "description": "Pulsar Node.js client",
++  "name": "sn-pulsar-client",
++  "version": "1.X.X-X",
++  "description": "StreamNative Pulsar Node.js client",
    "main": "index.js",
+   "types": "index.d.ts",
+   "directories": {
 @@ -23,7 +23,7 @@
    },
    "repository": {
@@ -56,19 +77,20 @@ Change package.json file:
 +    "remote_path": "v{version}",
      "package_name": "napi-{platform}-{libc}-{arch}.tar.gz"
    },
+   "license-check-and-add-config": {
 
 ```
 
 Commit this change.
 ```
 $ git add .
-$ git commit -m 'Release v1.X.X.X'
+$ git commit -m 'Release v1.X.X-X'
 $ git push origin branch-1.X.X
 ```
 
 #### 3. Create Release and tag
 
-Create `v1.X.X.X` releases and tags based on branch-1.x.x
+Create `v1.X.X-X` releases and tags based on branch-1.x.x
 
 https://github.com/streamnative/pulsar-client-node/releases/new
 
@@ -86,18 +108,16 @@ Record the id of the workflow as `WORKFLOW_ID`.
 Download these binaries by following the steps below and uploading them to the release page.
 ```sh
 # Generate token from here: https://github.com/settings/tokens
-$ export GITHUB_TOKEN=${Your github token} 
-$ mkdir binaries-fiels
+$ export GITHUB_TOKEN=${Your GitHub token} 
+$ mkdir binaries-files
 # Download all binaries from the action artifacts.
-$ python build-support/download-release-artifacts.py WORKFLOW_ID binaries-fiels
-$ python "$(curl -fSL https://raw.githubusercontent.com/streamnative/pulsar-client-node/branch-release/build-support/upload-napi-release.py)" v1.X.X.X binaries-fiels
+$ python build-support/download-release-artifacts.py $WORKFLOW_ID binaries-files
+$ wget https://raw.githubusercontent.com/streamnative/pulsar-client-node/branch-release/build-support/upload-napi-release.py
+$ upload-napi-release.py v1.X.X-X binaries-files
 
 ```
 
-You should see these files on the release page page, like this:
-
-<img width="1102" alt="image" src="https://user-images.githubusercontent.com/33416836/201858023-2bb8e644-23b5-4a4b-820e-09d82c317189.png">
-
+You should see these files on the release page, like this: https://github.com/streamnative/pulsar-client-node/releases/tag/v1.7.0-1
 
 #### 5. Publish source to npm of sn-pulsar-client 
 
@@ -114,7 +134,7 @@ Email: (this IS public) foobar@streamnative.io
 $ npm publish
 
 # If you don't have permission to publish `sn-pulsar-client` to the npm registry,
-# ask other committers(@shibd, @guangning) to grant that permission.
+# ask other maintainers(@shibd, @guangning, @zike) to grant that permission.
 ```
 
 #### 6. How to use.
